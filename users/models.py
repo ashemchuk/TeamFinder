@@ -3,6 +3,7 @@ from django.db import models
 
 from core.validators import validate_github_url
 
+from .avatars import generate_avatar
 from .managers import UserManager
 from .validators import phone_validator
 
@@ -57,3 +58,9 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self):
         return f'{self.name} {self.surname}'
+
+    def save(self, *args, **kwargs):
+        if self.pk is None and not self.avatar:
+            self.avatar = generate_avatar(self.name)
+
+        super().save(*args, **kwargs)
