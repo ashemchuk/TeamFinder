@@ -1,6 +1,8 @@
 from django.contrib.auth import get_user_model
 from django.db import models
 
+from core.validators import validate_github_url
+
 User = get_user_model()
 
 
@@ -16,7 +18,8 @@ class Project(models.Model):
     created_at = models.DateTimeField('Создан', auto_now_add=True)
     github_url = models.URLField(
         'Ссылка проекта на GitHub',
-        blank=True)
+        blank=True,
+        validators=[validate_github_url])
 
     class Status(models.TextChoices):
         OPEN = 'open', 'Open'

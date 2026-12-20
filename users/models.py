@@ -1,7 +1,10 @@
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 from django.db import models
 
+from core.validators import validate_github_url
+
 from .managers import UserManager
+from .validators import phone_validator
 
 
 class Skill(models.Model):
@@ -21,14 +24,17 @@ class User(AbstractBaseUser, PermissionsMixin):
     surname = models.CharField('Фамилия', max_length=124)
     # TODO: generate with firts letter of name
     avatar = models.ImageField('Аватар', upload_to='avatars/')
-    # TODO: validate
     phone = models.CharField(
         'Номер телефона',
         max_length=12,
         blank=True,
-        null=True)
-    # TODO: validate
-    github_url = models.URLField('Аккаунт на GitHub', blank=True)
+        null=True,
+        unique=True,
+        validators=[phone_validator])
+    github_url = models.URLField(
+        'Аккаунт на GitHub',
+        blank=True,
+        validators=[validate_github_url])
     about = models.TextField('О себе', max_length=256, blank=True)
     is_active = models.BooleanField('Активен', default=True)
     is_staff = models.BooleanField('Доступ к админке', default=False)
