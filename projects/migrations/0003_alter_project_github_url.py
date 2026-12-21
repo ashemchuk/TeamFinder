@@ -7,13 +7,17 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('projects', '0002_initial'),
+        ("projects", "0002_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='project',
-            name='github_url',
-            field=models.URLField(blank=True, validators=[core.validators.validate_github_url], verbose_name='Ссылка проекта на GitHub'),
+            model_name="project",
+            name="github_url",
+            field=models.URLField(
+                blank=True,
+                validators=[core.validators.validate_github_url],
+                verbose_name="Ссылка проекта на GitHub",
+            ),
         ),
     ]

@@ -9,7 +9,7 @@ class AddSkillSerializer(serializers.Serializer):
 
     def validate(self, data):
         if len(self.initial_data) != 1 or not data:
-            raise serializers.ValidationError('Укажите skill_id или name')
-        if 'name' in data and not isinstance(self.initial_data['name'], str):
-            raise serializers.ValidationError('Название должно быть строкой')
+            raise serializers.ValidationError("Укажите skill_id или name")
+        if "name" in data and not isinstance(self.initial_data["name"], str):
+            raise serializers.ValidationError("Название должно быть строкой")
         return data

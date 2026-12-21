@@ -7,21 +7,21 @@ from django.db.models.functions import Lower
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('users', '0003_merge_skills'),
+        ("users", "0003_merge_skills"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='skill',
-            name='name',
-            field=models.CharField(max_length=124, verbose_name='Навык'),
+            model_name="skill",
+            name="name",
+            field=models.CharField(max_length=124, verbose_name="Навык"),
         ),
         migrations.AddConstraint(
-            model_name='skill',
+            model_name="skill",
             constraint=models.UniqueConstraint(
-                Lower('name'),
-                name='unique_skill_name_lower',
-                violation_error_message='Такой навык уже существует.',
+                Lower("name"),
+                name="unique_skill_name_lower",
+                violation_error_message="Такой навык уже существует.",
             ),
         ),
     ]

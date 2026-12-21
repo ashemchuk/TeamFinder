@@ -5,10 +5,10 @@ from django.db.models.functions import Lower
 
 
 def merge_skills(apps, schema_editor):
-    Skill = apps.get_model('users', 'Skill')
+    Skill = apps.get_model("users", "Skill")
     skills = Skill.objects.using(schema_editor.connection.alias)
     originals = {}
-    for skill in skills.annotate(key=Lower('name')).order_by('pk'):
+    for skill in skills.annotate(key=Lower("name")).order_by("pk"):
         if skill.key in originals:
             originals[skill.key].users.add(*skill.users.all())
             skill.delete()
@@ -19,7 +19,7 @@ def merge_skills(apps, schema_editor):
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('users', '0002_alter_user_github_url_alter_user_phone'),
+        ("users", "0002_alter_user_github_url_alter_user_phone"),
     ]
 
     operations = [

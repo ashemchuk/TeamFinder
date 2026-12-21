@@ -7,34 +7,34 @@ from rest_framework.response import Response
 from .models import Project
 
 
-@api_view(['POST'])
+@api_view(["POST"])
 @permission_classes([IsAuthenticated])
 def complete_project(request, pk):
     project = get_object_or_404(Project, pk=pk)
     if project.owner_id != request.user.pk:
-        raise PermissionDenied('Вы не автор проекта')
+        raise PermissionDenied("Вы не автор проекта")
     if project.status != Project.Status.OPEN:
-        raise ValidationError('Проект уже закрыт')
+        raise ValidationError("Проект уже закрыт")
 
     project.status = Project.Status.CLOSED
-    project.save(update_fields=['status'])
-    return Response({'status': 'ok', 'project_status': project.status})
+    project.save(update_fields=["status"])
+    return Response({"status": "ok", "project_status": project.status})
 
 
-@api_view(['POST'])
+@api_view(["POST"])
 @permission_classes([IsAuthenticated])
 def toggle_participation(request, pk):
     project = get_object_or_404(Project, pk=pk)
     if project.owner_id == request.user.pk:
-        raise PermissionDenied('Вы автор проекта')
+        raise PermissionDenied("Вы автор проекта")
 
     if project.participants.contains(request.user):
         project.participants.remove(request.user)
         participant = False
     else:
         if project.status == Project.Status.CLOSED:
-            raise ValidationError('Проект закрыт')
+            raise ValidationError("Проект закрыт")
         project.participants.add(request.user)
         participant = True
 
-    return Response({'status': 'ok', 'participant': participant})
+    return Response({"status": "ok", "participant": participant})

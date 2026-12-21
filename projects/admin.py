@@ -5,10 +5,10 @@ from .models import Project
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ('name', 'owner', 'status', 'created_at')
-    list_filter = ('status',)
-    search_fields = ('name', 'owner__email')
-    filter_horizontal = ('participants',)
+    list_display = ("name", "owner", "status", "created_at")
+    list_filter = ("status",)
+    search_fields = ("name", "owner__email")
+    filter_horizontal = ("participants",)
 
     def save_related(self, request, form, formsets, change):
         super().save_related(request, form, formsets, change)

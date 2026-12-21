@@ -8,19 +8,19 @@ from .models import Project
 
 
 def index(request):
-    return redirect('projects:list')
+    return redirect("projects:list")
 
 
 class ProjectListView(ListView):
-    queryset = Project.objects.select_related('owner')
-    ordering = '-created_at'
-    context_object_name = 'projects'
+    queryset = Project.objects.select_related("owner")
+    ordering = "-created_at"
+    context_object_name = "projects"
     paginate_by = 12
 
 
 class ProjectDetailView(DetailView):
-    queryset = Project.objects.select_related('owner')
-    template_name = 'projects/project-details.html'
+    queryset = Project.objects.select_related("owner")
+    template_name = "projects/project-details.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -32,31 +32,31 @@ class ProjectDetailView(DetailView):
             and user.pk != project.owner_id
             and not project.participants.contains(user)
         ):
-            context['user'] = None
+            context["user"] = None
         return context
 
 
 class ProjectCreateView(LoginRequiredMixin, CreateView):
-    login_url = 'users:login'
+    login_url = "users:login"
     form_class = ProjectForm
-    template_name = 'projects/create-project.html'
-    extra_context = {'is_edit': False}
+    template_name = "projects/create-project.html"
+    extra_context = {"is_edit": False}
 
     def form_valid(self, form):
         form.instance.owner = self.request.user
         self.object = form.save()
         self.object.participants.add(self.request.user)
-        return redirect('projects:detail', pk=self.object.pk)
+        return redirect("projects:detail", pk=self.object.pk)
 
 
 class ProjectUpdateView(LoginRequiredMixin, UpdateView):
-    login_url = 'users:login'
+    login_url = "users:login"
     form_class = ProjectForm
-    template_name = 'projects/create-project.html'
-    extra_context = {'is_edit': True}
+    template_name = "projects/create-project.html"
+    extra_context = {"is_edit": True}
 
     def get_queryset(self):
         return self.request.user.owned_projects.all()
 
     def get_success_url(self):
-        return reverse('projects:detail', args=[self.object.pk])
+        return reverse("projects:detail", args=[self.object.pk])

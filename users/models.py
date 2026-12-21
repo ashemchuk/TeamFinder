@@ -12,16 +12,16 @@ from .validators import phone_validator
 class Skill(models.Model):
     MAX_NAME_LENGTH = 124
 
-    name = models.CharField('Навык', max_length=MAX_NAME_LENGTH)
+    name = models.CharField("Навык", max_length=MAX_NAME_LENGTH)
 
     class Meta:
-        verbose_name = 'Навык'
-        verbose_name_plural = 'навыки'
+        verbose_name = "Навык"
+        verbose_name_plural = "навыки"
         constraints = [
             models.UniqueConstraint(
-                Lower('name'),
-                name='unique_skill_name_lower',
-                violation_error_message='Такой навык уже существует.',
+                Lower("name"),
+                name="unique_skill_name_lower",
+                violation_error_message="Такой навык уже существует.",
             ),
         ]
 
@@ -30,49 +30,49 @@ class Skill(models.Model):
 
 
 class User(AbstractBaseUser, PermissionsMixin):
-    email = models.EmailField('Почтовый адрес', unique=True)
-    name = models.CharField('Имя', max_length=124)
-    surname = models.CharField('Фамилия', max_length=124)
-    avatar = models.ImageField('Аватар', upload_to='avatars/')
+    email = models.EmailField("Почтовый адрес", unique=True)
+    name = models.CharField("Имя", max_length=124)
+    surname = models.CharField("Фамилия", max_length=124)
+    avatar = models.ImageField("Аватар", upload_to="avatars/")
     phone = models.CharField(
-        'Номер телефона',
+        "Номер телефона",
         max_length=12,
         blank=True,
         null=True,
         unique=True,
-        validators=[phone_validator])
+        validators=[phone_validator],
+    )
     github_url = models.URLField(
-        'Аккаунт на GitHub',
-        blank=True,
-        validators=[validate_github_url])
-    about = models.TextField('О себе', max_length=256, blank=True)
-    is_active = models.BooleanField('Активен', default=True)
-    is_staff = models.BooleanField('Доступ к админке', default=False)
+        "Аккаунт на GitHub", blank=True, validators=[validate_github_url]
+    )
+    about = models.TextField("О себе", max_length=256, blank=True)
+    is_active = models.BooleanField("Активен", default=True)
+    is_staff = models.BooleanField("Доступ к админке", default=False)
     skills = models.ManyToManyField(
         Skill,
-        verbose_name='Навыки',
+        verbose_name="Навыки",
         blank=True,
-        related_name='users',
+        related_name="users",
     )
 
-    USERNAME_FIELD = 'email'
+    USERNAME_FIELD = "email"
 
-    REQUIRED_FIELDS = ['name', 'surname']
+    REQUIRED_FIELDS = ["name", "surname"]
 
     objects = UserManager()
 
     class Meta:
-        verbose_name = 'Пользователь'
-        verbose_name_plural = 'пользователи'
+        verbose_name = "Пользователь"
+        verbose_name_plural = "пользователи"
 
     def __str__(self):
-        return f'{self.name} {self.surname}'
+        return f"{self.name} {self.surname}"
 
     def clean(self):
         super().clean()
         self.email = User.objects.normalize_email(self.email)
-        if self.phone and self.phone.startswith('8'):
-            self.phone = '+7' + self.phone[1:]
+        if self.phone and self.phone.startswith("8"):
+            self.phone = "+7" + self.phone[1:]
 
     def save(self, *args, **kwargs):
         if self.pk is None and not self.avatar:
