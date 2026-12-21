@@ -1,0 +1,127 @@
+[
+  {
+    "model": "users.skill",
+    "pk": 1001,
+    "fields": {
+      "name": "c++"
+    }
+  },
+  {
+    "model": "users.skill",
+    "pk": 1002,
+    "fields": {
+      "name": "python"
+    }
+  },
+  {
+    "model": "users.skill",
+    "pk": 1003,
+    "fields": {
+      "name": "c"
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 1001,
+    "fields": {
+      "name": "Ann",
+      "surname": "Smith",
+      "email": "ann@example.com",
+      "password": "pbkdf2_sha256$1000000$AjCZNwIC8fwofgoN2yNTou$8yJPUtPUQRuDwhTkXFgfGyI93G0ga49IVLAj76Hz5uQ=",
+      "avatar": "demo/ann.png",
+      "about": "Пишу на Python. Люблю работать с картами и открытыми данными.",
+      "skills": [
+        1002
+      ]
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 1002,
+    "fields": {
+      "name": "Bob",
+      "surname": "Jones",
+      "email": "bob@example.com",
+      "password": "pbkdf2_sha256$1000000$zvIVSN20dhcQjQMvFOFnpi$pUS2cbI6TqX1DcA14XvYjFiPltoj3xs/owYiXSt3GZU=",
+      "avatar": "demo/bob.png",
+      "about": "Разрабатываю игры на C++ и пишу утилиты на C.",
+      "skills": [
+        1001,
+        1003
+      ]
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 1003,
+    "fields": {
+      "name": "Carl",
+      "surname": "Brown",
+      "email": "carl@example.com",
+      "password": "pbkdf2_sha256$1000000$Oxtc9WTfnY4a28Uscwk5Gl$JjrqRhvnsXuqDCkCcwxJxmzwQQmzEU2G0+ftbpUkZZc=",
+      "avatar": "demo/carl.png",
+      "about": "Собираю метеостанцию и обрабатываю показания датчиков на Python.",
+      "skills": [
+        1002,
+        1003
+      ]
+    }
+  },
+  {
+    "model": "projects.project",
+    "pk": 1001,
+    "fields": {
+      "name": "Тихий маршрут",
+      "description": "Карта пешеходных маршрутов вдали от шумных улиц. Ищу разработчика для работы с данными OpenStreetMap.",
+      "owner": 1001,
+      "created_at": "2026-01-11T10:00:00Z",
+      "status": "open",
+      "participants": [
+        1001
+      ]
+    }
+  },
+  {
+    "model": "projects.project",
+    "pk": 1002,
+    "fields": {
+      "name": "Сокобан в терминале",
+      "description": "Головоломка на C++ с редактором уровней. Можно проходить готовые карты или придумывать свои.",
+      "owner": 1002,
+      "created_at": "2026-01-12T10:00:00Z",
+      "status": "closed",
+      "participants": [
+        1002
+      ]
+    }
+  },
+  {
+    "model": "projects.project",
+    "pk": 1003,
+    "fields": {
+      "name": "Домашняя метеостанция",
+      "description": "Собираю данные о температуре и влажности. Нужна помощь с графиками показаний за неделю.",
+      "owner": 1003,
+      "created_at": "2026-01-13T10:00:00Z",
+      "status": "open",
+      "participants": [
+        1003
+      ]
+    }
+  },
+  {
+    "model": "projects.project",
+    "pk": 1004,
+    "fields": {
+      "name": "Велопарковки",
+      "description": "Отмечаем велопарковки на карте города. Ann делает API на Python, Bob пишет утилиту для импорта координат.",
+      "owner": 1001,
+      "created_at": "2026-01-14T10:00:00Z",
+      "status": "open",
+      "participants": [
+        1001,
+        1002
+      ]
+    }
+  }
+]

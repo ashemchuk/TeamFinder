@@ -1,9 +1,8 @@
 from pathlib import Path
+
 from decouple import config
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-# TODO: Создать и заполнить .env, ориентируясь на .env_example
 
 SECRET_KEY = config("DJANGO_SECRET_KEY")
 
@@ -38,15 +37,12 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "team_finder.urls"
 
+TASK_VERSION = "2"
+
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [
-            BASE_DIR /
-            f"templates_var{
-                config(
-                    'TASK_VERSION',
-                    default='1')}"],
+        "DIRS": [BASE_DIR / f"templates_var{TASK_VERSION}"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [

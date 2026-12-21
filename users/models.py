@@ -1,5 +1,6 @@
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 from django.db import models
+from django.db.models.functions import Lower
 
 from core.validators import validate_github_url
 
@@ -9,11 +10,20 @@ from .validators import phone_validator
 
 
 class Skill(models.Model):
-    name = models.CharField('Навык', max_length=124, unique=True)
+    MAX_NAME_LENGTH = 124
+
+    name = models.CharField('Навык', max_length=MAX_NAME_LENGTH)
 
     class Meta:
         verbose_name = 'Навык'
         verbose_name_plural = 'навыки'
+        constraints = [
+            models.UniqueConstraint(
+                Lower('name'),
+                name='unique_skill_name_lower',
+                violation_error_message='Такой навык уже существует.',
+            ),
+        ]
 
     def __str__(self):
         return self.name
@@ -23,7 +33,6 @@ class User(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField('Почтовый адрес', unique=True)
     name = models.CharField('Имя', max_length=124)
     surname = models.CharField('Фамилия', max_length=124)
-    # TODO: generate with firts letter of name
     avatar = models.ImageField('Аватар', upload_to='avatars/')
     phone = models.CharField(
         'Номер телефона',

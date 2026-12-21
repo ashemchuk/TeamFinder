@@ -1,4 +1,4 @@
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, unquote
 
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -70,18 +70,23 @@ class UserListView(ListView):
 
     def get_queryset(self):
         users = User.objects.order_by('-pk')
-        skill = self.request.GET.get('skill')
-        if skill:
-            users = users.filter(skills__name=skill)
+        self.all_skills = Skill.objects.order_by('name').values_list(
+            'name', flat=True
+        )
+        self.skill = self.request.GET.get('skill')
+        query = self.request.META['QUERY_STRING']
+        if query.startswith('skill='):
+            name = unquote(query.removeprefix('skill='))
+            if name in self.all_skills:
+                self.skill = name
+        if self.skill:
+            users = users.filter(skills__name=self.skill)
         return users
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        skill = self.request.GET.get('skill')
-        context['all_skills'] = Skill.objects.order_by('name').values_list(
-            'name', flat=True
-        )
-        context['active_skill'] = skill
-        if skill:
-            context['query_prefix'] = f'skill={quote_plus(skill)}&'
+        context['all_skills'] = self.all_skills
+        context['active_skill'] = self.skill
+        if self.skill:
+            context['query_prefix'] = f'skill={quote_plus(self.skill)}&'
         return context

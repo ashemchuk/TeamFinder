@@ -12,15 +12,28 @@ def index(request):
 
 
 class ProjectListView(ListView):
-    model = Project
+    queryset = Project.objects.select_related('owner')
     ordering = '-created_at'
     context_object_name = 'projects'
     paginate_by = 12
 
 
 class ProjectDetailView(DetailView):
-    model = Project
+    queryset = Project.objects.select_related('owner')
     template_name = 'projects/project-details.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        project = self.object
+        user = self.request.user
+        if (
+            project.status == Project.Status.CLOSED
+            and user.is_authenticated
+            and user.pk != project.owner_id
+            and not project.participants.contains(user)
+        ):
+            context['user'] = None
+        return context
 
 
 class ProjectCreateView(LoginRequiredMixin, CreateView):
