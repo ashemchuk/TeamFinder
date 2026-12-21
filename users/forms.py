@@ -14,9 +14,6 @@ class RegistrationForm(forms.ModelForm):
         model = User
         fields = ('name', 'surname', 'email', 'password')
 
-    def clean_email(self):
-        return User.objects.normalize_email(self.cleaned_data['email'])
-
     def clean_password(self):
         password = self.cleaned_data['password']
         validate_password(password, User(**self.cleaned_data))
@@ -46,7 +43,3 @@ class ProfileForm(forms.ModelForm):
         model = User
         fields = ('name', 'surname', 'avatar', 'about', 'phone', 'github_url')
         widgets = {'avatar': forms.FileInput()}
-
-    def clean_phone(self):
-        phone = self.cleaned_data['phone']
-        return '+7' + phone[1:] if phone.startswith('8') else phone

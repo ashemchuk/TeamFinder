@@ -59,6 +59,12 @@ class User(AbstractBaseUser, PermissionsMixin):
     def __str__(self):
         return f'{self.name} {self.surname}'
 
+    def clean(self):
+        super().clean()
+        self.email = User.objects.normalize_email(self.email)
+        if self.phone and self.phone.startswith('8'):
+            self.phone = '+7' + self.phone[1:]
+
     def save(self, *args, **kwargs):
         if self.pk is None and not self.avatar:
             self.avatar = generate_avatar(self.name)
