@@ -1,3 +1,5 @@
+from urllib.parse import quote_plus
+
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import PasswordChangeView, RedirectURLMixin
@@ -8,7 +10,7 @@ from django.views.generic import (
 )
 
 from .forms import LoginForm, ProfileForm, RegistrationForm
-from .models import User
+from .models import Skill, User
 
 
 class RegisterView(CreateView):
@@ -20,7 +22,7 @@ class RegisterView(CreateView):
 class UserLoginView(RedirectURLMixin, FormView):
     form_class = LoginForm
     template_name = 'users/login.html'
-    next_page = 'project_list'
+    next_page = 'projects:list'
 
     def form_valid(self, form):
         user = authenticate(self.request, **form.cleaned_data)
@@ -33,7 +35,7 @@ class UserLoginView(RedirectURLMixin, FormView):
 
 def logout_view(request):
     logout(request)
-    return redirect('project_list')
+    return redirect('projects:list')
 
 
 class ProfileView(DetailView):
@@ -72,3 +74,14 @@ class UserListView(ListView):
         if skill:
             users = users.filter(skills__name=skill)
         return users
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        skill = self.request.GET.get('skill')
+        context['all_skills'] = Skill.objects.order_by('name').values_list(
+            'name', flat=True
+        )
+        context['active_skill'] = skill
+        if skill:
+            context['query_prefix'] = f'skill={quote_plus(skill)}&'
+        return context
