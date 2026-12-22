@@ -1,9 +1,13 @@
-from django.shortcuts import get_object_or_404
+from http import HTTPStatus
+
+from django.http import JsonResponse
 from django.utils.html import escape
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+
+from core.constants import SKILL_SUGGESTIONS_LIMIT
 
 from .models import Skill
 from .serializers import AddSkillSerializer
@@ -13,7 +17,7 @@ from .serializers import AddSkillSerializer
 def skill_list(request):
     query = request.query_params.get("q", "").strip()
     skills = Skill.objects.filter(name__istartswith=query).order_by("name")
-    return Response(skills.values("id", "name")[:10])
+    return Response(skills.values("id", "name")[:SKILL_SUGGESTIONS_LIMIT])
 
 
 @api_view(["POST"])
@@ -27,7 +31,11 @@ def add_skill(request, pk):
     data = serializer.validated_data
 
     if "skill_id" in data:
-        skill = get_object_or_404(Skill, pk=data["skill_id"])
+        skill = Skill.objects.filter(pk=data["skill_id"]).first()
+        if skill is None:
+            return JsonResponse(
+                {"detail": "Навык не найден"}, status=HTTPStatus.NOT_FOUND
+            )
         created = False
     else:
         name = data["name"]
@@ -57,6 +65,8 @@ def remove_skill(request, pk, skill_id):
     if request.user.pk != pk:
         raise PermissionDenied("Это чужой профиль")
 
-    skill = get_object_or_404(request.user.skills, pk=skill_id)
+    skill = request.user.skills.filter(pk=skill_id).first()
+    if skill is None:
+        return JsonResponse({"detail": "Навык не найден"}, status=HTTPStatus.NOT_FOUND)
     request.user.skills.remove(skill)
     return Response({"status": "ok"})

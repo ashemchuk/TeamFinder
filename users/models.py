@@ -2,6 +2,12 @@ from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 from django.db import models
 from django.db.models.functions import Lower
 
+from core.constants import (
+    ABOUT_MAX_LENGTH,
+    PHONE_MAX_LENGTH,
+    SKILL_NAME_MAX_LENGTH,
+    USER_NAME_MAX_LENGTH,
+)
 from core.validators import validate_github_url
 
 from .avatars import generate_avatar
@@ -10,9 +16,7 @@ from .validators import phone_validator
 
 
 class Skill(models.Model):
-    MAX_NAME_LENGTH = 124
-
-    name = models.CharField("Навык", max_length=MAX_NAME_LENGTH)
+    name = models.CharField("Навык", max_length=SKILL_NAME_MAX_LENGTH)
 
     class Meta:
         verbose_name = "Навык"
@@ -31,12 +35,12 @@ class Skill(models.Model):
 
 class User(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField("Почтовый адрес", unique=True)
-    name = models.CharField("Имя", max_length=124)
-    surname = models.CharField("Фамилия", max_length=124)
+    name = models.CharField("Имя", max_length=USER_NAME_MAX_LENGTH)
+    surname = models.CharField("Фамилия", max_length=USER_NAME_MAX_LENGTH)
     avatar = models.ImageField("Аватар", upload_to="avatars/")
     phone = models.CharField(
         "Номер телефона",
-        max_length=12,
+        max_length=PHONE_MAX_LENGTH,
         blank=True,
         null=True,
         unique=True,
@@ -45,7 +49,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     github_url = models.URLField(
         "Аккаунт на GitHub", blank=True, validators=[validate_github_url]
     )
-    about = models.TextField("О себе", max_length=256, blank=True)
+    about = models.TextField("О себе", max_length=ABOUT_MAX_LENGTH, blank=True)
     is_active = models.BooleanField("Активен", default=True)
     is_staff = models.BooleanField("Доступ к админке", default=False)
     skills = models.ManyToManyField(

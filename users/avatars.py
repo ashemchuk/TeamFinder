@@ -6,6 +6,8 @@ from django.conf import settings
 from django.core.files.base import ContentFile
 from PIL import Image, ImageDraw, ImageFont
 
+from core.constants import AVATAR_FONT_SIZE, AVATAR_SIZE
+
 COLORS = (
     "steelblue",
     "slateblue",
@@ -27,12 +29,13 @@ FONT_PATH = (
 def generate_avatar(name):
     letter = name[0].upper()
 
-    image = Image.new("RGB", (512, 512), choice(COLORS))
+    image = Image.new("RGB", (AVATAR_SIZE, AVATAR_SIZE), choice(COLORS))
     draw = ImageDraw.Draw(image)
-    font = ImageFont.truetype(FONT_PATH, 260)
+    font = ImageFont.truetype(FONT_PATH, AVATAR_FONT_SIZE)
+    center = AVATAR_SIZE // 2
 
     draw.text(
-        (256, 256),
+        (center, center),
         letter,
         font=font,
         fill="white",

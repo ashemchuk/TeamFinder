@@ -3,6 +3,8 @@ from django.shortcuts import redirect
 from django.urls import reverse
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
 
+from core.constants import PAGE_SIZE
+
 from .forms import ProjectForm
 from .models import Project
 
@@ -13,9 +15,8 @@ def index(request):
 
 class ProjectListView(ListView):
     queryset = Project.objects.select_related("owner")
-    ordering = "-created_at"
     context_object_name = "projects"
-    paginate_by = 12
+    paginate_by = PAGE_SIZE
 
 
 class ProjectDetailView(DetailView):

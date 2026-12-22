@@ -1,4 +1,6 @@
-from django.shortcuts import get_object_or_404
+from http import HTTPStatus
+
+from django.http import JsonResponse
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.permissions import IsAuthenticated
@@ -10,7 +12,10 @@ from .models import Project
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
 def complete_project(request, pk):
-    project = get_object_or_404(Project, pk=pk)
+    project = Project.objects.filter(pk=pk).first()
+    if project is None:
+        return JsonResponse({"detail": "Проект не найден"}, status=HTTPStatus.NOT_FOUND)
+
     if project.owner_id != request.user.pk:
         raise PermissionDenied("Вы не автор проекта")
     if project.status != Project.Status.OPEN:
@@ -24,7 +29,10 @@ def complete_project(request, pk):
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
 def toggle_participation(request, pk):
-    project = get_object_or_404(Project, pk=pk)
+    project = Project.objects.filter(pk=pk).first()
+    if project is None:
+        return JsonResponse({"detail": "Проект не найден"}, status=HTTPStatus.NOT_FOUND)
+
     if project.owner_id == request.user.pk:
         raise PermissionDenied("Вы автор проекта")
 

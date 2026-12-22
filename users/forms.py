@@ -1,6 +1,8 @@
 from django import forms
 from django.contrib.auth.password_validation import validate_password
 
+from core.constants import PHONE_MAX_LENGTH
+
 from .models import User
 from .validators import phone_validator
 
@@ -41,7 +43,7 @@ class LoginForm(forms.Form):
 class ProfileForm(forms.ModelForm):
     phone = forms.CharField(
         label="Номер телефона",
-        max_length=12,
+        max_length=PHONE_MAX_LENGTH,
         validators=[phone_validator],
     )
 

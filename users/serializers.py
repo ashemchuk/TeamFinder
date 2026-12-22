@@ -1,11 +1,11 @@
 from rest_framework import serializers
 
-from .models import Skill
+from core.constants import SKILL_NAME_MAX_LENGTH
 
 
 class AddSkillSerializer(serializers.Serializer):
     skill_id = serializers.IntegerField(min_value=1, required=False)
-    name = serializers.CharField(max_length=Skill.MAX_NAME_LENGTH, required=False)
+    name = serializers.CharField(max_length=SKILL_NAME_MAX_LENGTH, required=False)
 
     def validate(self, data):
         if len(self.initial_data) != 1 or not data:

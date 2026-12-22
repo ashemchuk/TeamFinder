@@ -13,6 +13,8 @@ from django.views.generic import (
     UpdateView,
 )
 
+from core.constants import PAGE_SIZE
+
 from .forms import LoginForm, ProfileForm, RegistrationForm
 from .models import Skill, User
 
@@ -70,7 +72,7 @@ class ChangePasswordView(LoginRequiredMixin, PasswordChangeView):
 class UserListView(ListView):
     template_name = "users/participants.html"
     context_object_name = "participants"
-    paginate_by = 12
+    paginate_by = PAGE_SIZE
 
     def get_queryset(self):
         users = User.objects.order_by("-pk")
